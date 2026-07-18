@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-respawn-bg: #1A1B26;
+  --color-respawn-header: #161826;
+  --color-respawn-surface: #111827;
+  --color-respawn-accent: #257bf4;
+  --color-respawn-accent-strong: #3B82F6;
+  --color-respawn-text: rgba(255, 255, 255, 0.95);
+  --color-respawn-text-secondary: rgba(255, 255, 255, 0.75);
+  --color-respawn-text-tertiary: rgba(255, 255, 255, 0.55);
+
+  --font-pixel: var(--font-pixel), "Press Start 2P", monospace;
+  --font-mono: var(--font-vt323), "VT323", monospace;
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --keyframes-float-up: {
+    "0%": { opacity: "1", transform: "translateY(0)" },
+    "100%": { opacity: "0", transform: "translateY(-25px)" }
+  };
+  --keyframes-pulse-glow: {
+    "0%, 100%": { boxShadow: "0 0 15px rgba(37, 123, 244, 0.4)" },
+    "50%": { boxShadow: "0 0 25px rgba(37, 123, 244, 0.8)" }
+  };
+  --keyframes-scanline: {
+    "0%": { transform: "translateY(-100%)" },
+    "100%": { transform: "translateY(1000%)" }
+  };
+}
+
+:root {
+  --background: #1A1B26;
+  --foreground: rgba(255, 255, 255, 0.95);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #161826;
+}
+::-webkit-scrollbar-thumb {
+  background: #257bf4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+/* Custom Utilities for RPG Aesthetics */
+.shadow-glow {
+  box-shadow: 0 0 18px rgba(37, 123, 244, 0.35);
+}
+
+.shadow-glow-strong {
+  box-shadow: 0 0 28px rgba(37, 123, 244, 0.65);
+}
+
+.shadow-glow-sm {
+  box-shadow: 0 0 10px rgba(37, 123, 244, 0.4);
+}
+
+.border-pixel {
+  position: relative;
+  border: 2px solid #257bf4;
+}
+
+/* Pixel corner accents */
+.pixel-corners {
+  position: relative;
+}
+.pixel-corners::before,
+.pixel-corners::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #257bf4;
+}
+.pixel-corners::before {
+  top: -3px;
+  left: -3px;
+}
+.pixel-corners::after {
+  bottom: -3px;
+  right: -3px;
+}
+
+.animate-float-up {
+  animation: var(--keyframes-float-up) 1.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: var(--keyframes-pulse-glow) 3s infinite ease-in-out;
+}
+
+/* Subtle scanline effect overlay that does not obscure readability */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.12) 50%,
+    rgba(0, 0, 0, 0.12)
+  );
+  background-size: 100% 4px;
+}
